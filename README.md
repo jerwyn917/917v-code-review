@@ -72,6 +72,8 @@ A copy is reused while it is up to date and replaced when the ref has moved. Onl
 
 ## How a review runs
 
+[docs/WORKFLOW.md](docs/WORKFLOW.md) shows the whole flow as a diagram, with every input, what each step reads and writes, and every output.
+
 ```
  1. prepare-review.py          ONE call: integrity baseline, stack detection, diff scope, pattern signals,
                                import graph, and one inputs file per agent (.work/agents/<agent>.md with

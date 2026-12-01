@@ -5,6 +5,7 @@ All notable changes to this plugin are documented here. Versions follow [Semanti
 ## [Unreleased]
 
 ### Added
+- `docs/WORKFLOW.md`: the review as an in-and-out workflow. A flow diagram plus tables of every input, what each step reads and writes, the paths that stop early, and every output.
 - **Review a public GitHub repository from a link** (`scripts/fetch-repo.py`). Every command and the skill accept `github.com/<owner>/<repo>` in place of a path, including `/tree/<ref>[/<folder>]`, `/blob/<ref>/<file>`, `/commit/<sha>`, `/releases/tag/<tag>`, and `/pull/<n>` (reviewed as a diff against its base branch).
   - The copy goes to `~/.917v-code-review/repos/<owner>/<repo>` (`CODE_REVIEW_REPOS_DIR`), is reused while up to date, and is replaced only when it carries the script's own marker. `--list` and `--remove` manage the copies.
   - Public repositories only: no credentials, credential helpers, or askpass programs are used, and only the https transport is allowed. Nothing from the repository runs: no hooks, submodules, Git LFS, installs, or builds; symbolic links are checked out as plain text; the copy cannot be pushed from.
