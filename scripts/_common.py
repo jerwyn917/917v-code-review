@@ -90,6 +90,8 @@ def eprint(*args):
 
 
 def load_json(path):
+    if ".." in path:
+        raise Exception("Invalid file path")
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -99,6 +101,8 @@ def dump_json(data, path=None):
     if path in (None, "-"):
         sys.stdout.write(text)
     else:
+        if ".." in path:
+            raise Exception("Invalid file path")
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -211,10 +215,14 @@ def is_text_candidate(rel):
 def read_text(root, rel):
     """Return file text or None for binary/oversized/unreadable files."""
     path = os.path.join(root, rel)
+    root_real = os.path.realpath(root)
+    path_real = os.path.realpath(path)
+    if os.path.commonpath([root_real, path_real]) != root_real:
+        raise Exception("Invalid file path")
     try:
-        if os.path.getsize(path) > MAX_TEXT_BYTES:
+        if os.path.getsize(path_real) > MAX_TEXT_BYTES:
             return None
-        with open(path, "rb") as fh:
+        with open(path_real, "rb") as fh:
             raw = fh.read()
     except OSError:
         return None
